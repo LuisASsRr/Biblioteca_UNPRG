@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root {
+  --azul-institucional: #2873b4;
+  --azul-claro: #7bd2e6;
+  --amarillo: #f2c94c;
+  --blanco: #ffffff;
+  --gris-claro: #f4f7fa;
+  --gris-medio: #94a3b8;
+}

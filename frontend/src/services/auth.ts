@@ -1,0 +1,23 @@
+import { request } from './api';
+
+export type Rol = 'administrador' | 'bibliotecario' | 'alumno';
+export type Cuenta = {
+  id: number;
+  email: string;
+  rol: Rol;
+  usuario_id: number | null;
+  personal_id: number | null;
+};
+
+const post = <T>(path: string, data?: object) =>
+  request<T>(`/auth${path}`, { method: 'POST', body: data && JSON.stringify(data) });
+
+export const auth = {
+  sesion: () => request<Cuenta>('/auth/sesion'),
+  login: (email: string, password: string) => post<Cuenta>('/login', { email, password }),
+  logout: () => post<void>('/logout'),
+  activar: (email: string, codigo: string) => post<{ mensaje: string }>('/activar', { email, codigo }),
+  verificar: (token: string, password: string) => post<void>('/verificar', { token, password }),
+  recuperar: (email: string) => post<{ mensaje: string }>('/recuperar', { email }),
+  restablecer: (token: string, password: string) => post<void>('/restablecer', { token, password }),
+};
