@@ -190,7 +190,7 @@ class Personal(Base):
     EstadoPer: Mapped[str] = mapped_column(NVARCHAR(None))
     Nombres: Mapped[str] = mapped_column(NVARCHAR(None))
     Turno: Mapped[str] = mapped_column(NVARCHAR(None))
-    Foto: Mapped[bytes | None] = mapped_column(LargeBinary)
+    Foto: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     FotoMime: Mapped[str | None] = mapped_column(NVARCHAR(32))
 
 
@@ -327,5 +327,5 @@ class Usuario(Base):
     Estado: Mapped[str | None] = mapped_column(NVARCHAR(None))
     Nombres: Mapped[str] = mapped_column(NVARCHAR(None))
     TipoUsuarioID: Mapped[int] = mapped_column(Integer, ForeignKey("TipoUsuarios.TipoUsuarioID", name="FK_Usuarios_TipoUsuarios_TipoUsuarioID"))
-    Foto: Mapped[bytes | None] = mapped_column(LargeBinary)
+    Foto: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     FotoMime: Mapped[str | None] = mapped_column(NVARCHAR(32))

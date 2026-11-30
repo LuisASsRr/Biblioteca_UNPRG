@@ -1,11 +1,14 @@
 import os
 from datetime import timedelta
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
+from PIL import Image
 from sqlalchemy.orm import Session
 
 from app.api.auth import PASSWORD_HASH, now
@@ -24,6 +27,21 @@ def test_api_health_and_protection():
     assert client.post("/api/auth/activar", json={
         "email": "lector@example.com", "codigo": "12345", "rol": "administrador",
     }).status_code == 422
+
+
+def test_validacion_de_portadas():
+    from app.api.images import normalize
+
+    source = BytesIO()
+    Image.new("RGBA", (1600, 800), (255, 200, 10, 128)).save(source, "PNG")
+    clean = normalize(bytearray(source.getvalue()), "PNG")
+    with Image.open(BytesIO(clean)) as image:
+        assert image.format == "JPEG"
+        assert image.size == (1400, 700)
+        assert not image.getexif()
+    with pytest.raises(HTTPException) as invalid:
+        normalize(bytearray(source.getvalue()), "JPEG")
+    assert invalid.value.status_code == 422
 
 
 @pytest.mark.skipif(os.getenv("BIBLIOTECA_TEST_SQL") != "1", reason="Requiere SQL Server local")

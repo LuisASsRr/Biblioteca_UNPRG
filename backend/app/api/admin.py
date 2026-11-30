@@ -1,6 +1,9 @@
+import csv
+from datetime import date, datetime, time
+from io import StringIO
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
@@ -110,3 +113,30 @@ def statistics(db: Db, account: Staff):
         "reservas_pendientes": count(Reserva, Reserva.EstadoReserva == "Pendiente", Reserva.FechaVencimiento > now()),
         "sanciones": count(Sancion),
     }
+
+
+@router.get("/reportes/prestamos.csv")
+def export_loans(db: Db, account: Admin, desde: date, hasta: date):
+    days = (hasta - desde).days
+    if not 0 <= days <= 366:
+        raise HTTPException(422, "Selecciona un intervalo de hasta 366 días.")
+    start = datetime.combine(desde, time.min)
+    end = datetime.combine(hasta, time.max)
+    query = select(
+        Prestamo.PrestamoID, Prestamo.UsuarioID, Prestamo.EjemplarID, Prestamo.FechaPrestamo,
+        Prestamo.FechaDevolucionPrevista, Prestamo.FechaDevolucionReal, Prestamo.EstadoPrestamo,
+    ).where(Prestamo.FechaPrestamo.between(start, end)).order_by(Prestamo.PrestamoID).limit(10001)
+    rows = db.execute(query).all()
+    if len(rows) > 10000:
+        raise HTTPException(422, "Reduce el intervalo para exportar hasta 10 000 registros.")
+    output = StringIO()
+    writer = csv.writer(output)
+    writer.writerow(("Préstamo", "Lector", "Ejemplar", "Inicio", "Vencimiento", "Devolución", "Estado"))
+    for *fields, state in rows:
+        if state.lstrip().startswith(("=", "+", "-", "@")):
+            state = "'" + state
+        writer.writerow((*fields, state))
+    return Response(
+        content="\ufeff" + output.getvalue(), media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="prestamos.csv"'},
+    )

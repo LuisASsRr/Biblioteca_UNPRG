@@ -35,6 +35,7 @@ STAFF = {
     "consultas": m.HemerotecaConsulta,
 }
 HIDDEN = {"Foto", "FotoMime", "SancionID", "HemerotecaDocumentoDocumentoID"}
+IMAGE_FIELDS = {"ImagenUrl"}
 
 
 def get_model(resource: str, role: str, write: bool = False):
@@ -51,7 +52,7 @@ def get_model(resource: str, role: str, write: bool = False):
 
 
 def editable(model):
-    return [c for c in model.__table__.columns if not c.primary_key and c.name not in HIDDEN]
+    return [c for c in model.__table__.columns if not c.primary_key and c.name not in HIDDEN | IMAGE_FIELDS]
 
 
 def schema(model):

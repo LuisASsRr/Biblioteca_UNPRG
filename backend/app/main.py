@@ -11,14 +11,18 @@ from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
 from app.api.catalog import router as catalog_router
 from app.api.circulation import router as circulation_router
+from app.api.images import router as images_router
 from app.api.management import router as management_router
+from app.api.profile import router as profile_router
 
 app = FastAPI(title="Biblioteca UNPRG", version="0.1.0")
 app.include_router(auth_router, prefix="/api")
 app.include_router(admin_router, prefix="/api")
 app.include_router(catalog_router, prefix="/api")
 app.include_router(circulation_router, prefix="/api")
+app.include_router(images_router, prefix="/api")
 app.include_router(management_router, prefix="/api")
+app.include_router(profile_router, prefix="/api")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 app.add_middleware(
     CORSMiddleware,
