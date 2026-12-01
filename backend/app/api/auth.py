@@ -34,10 +34,12 @@ class EmailInput(BaseModel):
 
 class Login(EmailInput):
     password: Annotated[str, Field(min_length=1, max_length=128)]
+    recordar: bool = True
 
 
 class Registration(EmailInput):
     codigo: Annotated[str, Field(min_length=1, max_length=80)]
+    dni: Annotated[str | None, Field(min_length=1, max_length=80)] = None
 
 
 class TokenInput(BaseModel):
@@ -133,11 +135,14 @@ def allow(*roles: Role):
 def register(data: Registration, db: Db):
     verify_mail_mode()
     email = data.email.casefold()
-    reader = db.scalar(
+    lookup = (
         select(Usuario)
         .join(AlumnoImportado, AlumnoImportado.usuario_id == Usuario.UsuarioID)
         .where(Usuario.CodigoUniversitario == data.codigo.strip(), AlumnoImportado.email == email)
     )
+    if data.dni is not None:
+        lookup = lookup.where(Usuario.DNI == data.dni.strip())
+    reader = db.scalar(lookup)
     result = {"mensaje": "Si los datos coinciden con el padrón, recibirás un enlace de verificación."}
     if not reader:
         return result
@@ -179,7 +184,7 @@ def login(data: Login, db: Db, response: Response):
     token = issue(db, account.id, "sesion", SESSION_AGE)
     db.commit()
     response.set_cookie(
-        "biblioteca_sesion", token, max_age=int(SESSION_AGE.total_seconds()),
+        "biblioteca_sesion", token, max_age=int(SESSION_AGE.total_seconds()) if data.recordar else None,
         httponly=True, secure=settings().secure_cookies, samesite="strict",
     )
     return account

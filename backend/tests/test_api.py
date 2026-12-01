@@ -99,7 +99,9 @@ def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
                 "Nombres": "Lector", "ApellidoPaterno": "Ficticio", "ApellidoMaterno": "Ejemplo",
                 "DNI": f"TEST-{suffix}", "CodigoUniversitario": suffix, "TipoUsuarioID": reader_type,
             }}]}, 201)
-            post(student, "auth/activar", {"email": email, "codigo": suffix}, 202)
+            post(student, "auth/activar", {"email": email, "codigo": suffix, "dni": "no coincide"}, 202)
+            assert not list((tmp_path / ".local" / "correo").glob("*.txt"))
+            post(student, "auth/activar", {"email": email, "codigo": suffix, "dni": f"TEST-{suffix}"}, 202)
             post(student, "auth/verificar", {"token": mail_token(), "password": password}, 204)
             reader = post(student, "auth/login", {"email": email, "password": password}, 200)["usuario_id"]
             assert student.get("/api/gestion/personal").status_code == 403
@@ -134,6 +136,9 @@ def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
             assert catalog["libros"][0]["id"] == book
             reservation = post(student, "circulacion/reservas", {"libro_id": book}, 201)["ReservaID"]
             post(student, "circulacion/reservas", {"libro_id": book}, 409)
+            reservations = student.get("/api/circulacion/reservas?estado=pendientes").json()
+            assert reservations[0]["ReservaID"] == reservation
+            assert reservations[0]["LibroTitulo"] == f"Libro de prueba {suffix}"
             term = create("semestres", {
                 "Codigo": suffix, "FechaInicio": (now() - timedelta(days=1)).isoformat(),
                 "FechaFin": (now() + timedelta(days=1)).isoformat(), "EstaCancelado": False,
@@ -145,10 +150,14 @@ def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
             }
             post(student, "circulacion/prestamos", data, 403)
             loan = post(client, "circulacion/prestamos", data, 201)["PrestamoID"]
-            assert student.get("/api/circulacion/prestamos").json()[0]["PrestamoID"] == loan
+            loans = student.get("/api/circulacion/prestamos?estado=activos").json()
+            assert loans[0]["PrestamoID"] == loan
+            assert loans[0]["LibroTitulo"] == f"Libro de prueba {suffix}"
             post(client, f"circulacion/prestamos/{loan}/renovar", None, 200)
             post(client, f"circulacion/prestamos/{loan}/devolver", None, 200)
-            assert student.get(f"/api/catalogo/libros/{book}").json()["disponibles"] == 1
+            detail = student.get(f"/api/catalogo/libros/{book}").json()
+            assert detail["disponibles"] == 1
+            assert detail["ejemplares"] == [{"codigo": suffix, "estado": "Disponible"}]
             direct_loan = post(client, "circulacion/prestamos", {**data, "reserva_id": None}, 201)
             post(client, f"circulacion/prestamos/{direct_loan['PrestamoID']}/devolver", None, 200)
             today = now().date().isoformat()

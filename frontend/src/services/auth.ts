@@ -14,9 +14,9 @@ const post = <T>(path: string, data?: object) =>
 
 export const auth = {
   sesion: () => request<Cuenta>('/auth/sesion'),
-  login: (email: string, password: string) => post<Cuenta>('/login', { email, password }),
+  login: (email: string, password: string, recordar: boolean) => post<Cuenta>('/login', { email, password, recordar }),
   logout: () => post<void>('/logout'),
-  activar: (email: string, codigo: string) => post<{ mensaje: string }>('/activar', { email, codigo }),
+  activar: (email: string, codigo: string, dni: string) => post<{ mensaje: string }>('/activar', { email, codigo, dni }),
   verificar: (token: string, password: string) => post<void>('/verificar', { token, password }),
   recuperar: (email: string) => post<{ mensaje: string }>('/recuperar', { email }),
   restablecer: (token: string, password: string) => post<void>('/restablecer', { token, password }),

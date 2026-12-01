@@ -1,0 +1,85 @@
+.access {
+  --access-blue: #153b56;
+  --access-ink: #142c40;
+  --access-muted: #5e7180;
+  --access-border: #dce4ea;
+  background: #f5f7fa;
+  color: var(--access-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 650fr) minmax(0, 612fr);
+  gap: 18px;
+  align-items: center;
+  min-height: 100dvh;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(28px, 4.86vw, 70px);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
+
+body:has(.access) { background: #f5f7fa; }
+
+.access__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100%;
+  gap: 36px;
+  padding: 40px 0 36px;
+}
+
+.access__wordmark { color: var(--access-muted); font-weight: 400; }
+.access__wordmark strong { color: var(--access-blue); }
+.access__form footer { color: var(--access-muted); text-align: center; font-size: 12px; }
+.access__art { display: block; max-width: 100%; height: auto; }
+
+.access__content, .access__fields, .access__heading {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 416px);
+  font-size: 15px;
+}
+
+.access__heading { gap: 10px; }
+.access__heading p, .access__hint { color: var(--access-muted); font-size: 12px; }
+.access__heading p { font-weight: 600; }
+.access__heading h1 { font-size: clamp(26px, 3vw, 38px); line-height: 1.16; font-weight: 700; }
+.access__heading span { color: var(--access-muted); }
+
+.access__field { display: grid; gap: 8px; font-size: 13px; font-weight: 600; }
+.access__field input {
+  min-height: 54px;
+  border: 1px solid var(--access-border);
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 400;
+}
+.access__field input::placeholder { color: var(--access-muted); }
+.access__field input:focus-visible { outline: 2px solid var(--azul-institucional); outline-offset: 2px; }
+.access__content a { color: var(--access-blue); font-size: 14px; font-weight: 600; }
+.access__content a:hover { text-decoration: underline; }
+.access__options { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.access__options label { display: flex; align-items: center; gap: 7px; color: var(--access-muted); font-size: 13px; }
+.access__options input { accent-color: var(--access-blue); }
+.access__signup { display: flex; flex-wrap: wrap; gap: 8px; color: var(--access-muted); font-size: 13px; }
+.access__error { color: #982d33; font-size: 14px; }
+.access__button, .access__content a.access__button {
+  display: grid;
+  align-items: center;
+  min-height: 52px;
+  border-radius: 12px;
+  padding-inline: 12px;
+  background: var(--access-blue);
+  color: #fff;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.access__button:disabled { cursor: wait; opacity: .7; }
+
+@media (max-width: 760px) {
+  .access { grid-template-columns: minmax(0, 1fr); justify-items: center; max-width: 544px; }
+  .access__form { width: 100%; }
+}

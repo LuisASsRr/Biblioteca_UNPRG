@@ -57,7 +57,7 @@ def active_reservations(book_id, timestamp):
 
 
 @router.get("/{recurso}")
-def list_transactions(recurso: str, db: Db, account: CurrentAccount, pagina: Page = 1):
+def list_transactions(recurso: str, db: Db, account: CurrentAccount, pagina: Page = 1, estado: str | None = None):
     model = STATES.get(recurso)
     if model is None:
         raise HTTPException(404, "Recurso no encontrado.")
@@ -66,8 +66,34 @@ def list_transactions(recurso: str, db: Db, account: CurrentAccount, pagina: Pag
         stmt = stmt.where(model.UsuarioID == reader_id(account))
     elif account.rol not in {"administrador", "bibliotecario"}:
         raise HTTPException(403, "No tienes permiso para esta operación.")
+    timestamp = now()
+    if model is Prestamo:
+        state_filters = {
+            "activos": Prestamo.FechaDevolucionReal.is_(None),
+            "historial": Prestamo.FechaDevolucionReal.is_not(None),
+        }
+        stmt = stmt.add_columns(Libro.Titulo).join(Ejemplar, Prestamo.EjemplarID == Ejemplar.EjemplarID).join(Libro, Ejemplar.LibroID == Libro.LibroID)
+    elif model is Reserva:
+        state_filters = {
+            "pendientes": (Reserva.EstadoReserva == "Pendiente") & (Reserva.FechaVencimiento > timestamp),
+            "vencidas": (Reserva.EstadoReserva == "Vencida") | (
+                (Reserva.EstadoReserva == "Pendiente") & (Reserva.FechaVencimiento <= timestamp)
+            ),
+            "atendidas": Reserva.EstadoReserva == "Atendida",
+            "canceladas": Reserva.EstadoReserva == "Cancelada",
+        }
+        stmt = stmt.add_columns(Libro.Titulo).join(Libro, Reserva.LibroID == Libro.LibroID)
+    else:
+        state_filters = {}
+    if estado:
+        if estado not in state_filters:
+            raise HTTPException(422, "El filtro de estado no corresponde al recurso.")
+        stmt = stmt.where(state_filters[estado])
     primary = next(iter(model.__table__.primary_key.columns))
-    return [view(row) for row in db.scalars(stmt.order_by(primary.desc()).offset((pagina - 1) * 50).limit(50))]
+    stmt = stmt.order_by(primary.desc()).offset((pagina - 1) * 50).limit(50)
+    if model is Sancion:
+        return [view(row) for row in db.scalars(stmt)]
+    return [{**view(row), "LibroTitulo": title} for row, title in db.execute(stmt)]
 
 
 @router.post("/reservas", status_code=201)

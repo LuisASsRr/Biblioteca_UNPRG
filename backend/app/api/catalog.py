@@ -1,13 +1,13 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import func, or_, select
+from sqlalchemy import case, func, or_, select
 
 from app.api.auth import Db, allow
 from app.api.management import commit, require_row
 from app.models.auth import Cuenta
-from app.models.biblioteca import Autor, AutorLibro, Categoria, CategoriaLibro, Editorial, Ejemplar, Libro
+from app.models.biblioteca import Autor, AutorLibro, Categoria, CategoriaLibro, Ciudad, Editorial, Ejemplar, Libro
 
 router = APIRouter(prefix="/catalogo", tags=["Catálogo"])
 Staff = Annotated[Cuenta, Depends(allow("administrador", "bibliotecario"))]
@@ -28,6 +28,7 @@ def serialize_book(book: Libro, available: int):
         "paginas": book.NumPaginas,
         "portada": book.ImagenUrl,
         "disponibles": available,
+        "categoria_id": book.CategoriaID,
     }
 
 
@@ -65,10 +66,11 @@ def list_books(
     disponibles: bool = False,
     pagina: Annotated[int, Query(ge=1, le=9999)] = 1,
     limite: Annotated[int, Query(ge=1, le=100)] = 20,
+    orden: Literal["relevancia", "titulo", "recientes"] = "relevancia",
 ):
     statement = books
-    if q.strip():
-        term = q.strip()
+    term = q.strip()
+    if term:
         authors = (
             select(AutorLibro.LibrosLibroID)
             .join(Autor, Autor.AutorId == AutorLibro.AutoresAutorId)
@@ -90,7 +92,12 @@ def list_books(
     if disponibles:
         statement = statement.where(availability.c.total > 0)
     count = db.scalar(select(func.count()).select_from(statement.subquery()))
-    rows = db.execute(statement.order_by(Libro.Titulo, Libro.LibroID).offset((pagina - 1) * limite).limit(limite))
+    order = [Libro.Titulo, Libro.LibroID]
+    if orden == "recientes":
+        order = [Libro.AnioImpresion.desc(), *order]
+    elif orden == "relevancia" and term:
+        order = [case((Libro.Titulo.startswith(term, autoescape=True), 0), else_=1), *order]
+    rows = db.execute(statement.order_by(*order).offset((pagina - 1) * limite).limit(limite))
     return {"total": count, "pagina": pagina, "libros": [serialize_book(book, total) for book, total in rows]}
 
 
@@ -99,14 +106,26 @@ def book_detail(libro_id: int, db: Db):
     row = db.execute(books.where(Libro.LibroID == libro_id)).first()
     if row is None:
         raise HTTPException(404, "Libro no encontrado.")
+    book, available = row
     authors = db.scalars(
         select(Autor)
         .join(AutorLibro, AutorLibro.AutoresAutorId == Autor.AutorId)
         .where(AutorLibro.LibrosLibroID == libro_id)
         .order_by(Autor.ApellidoPaterno, Autor.AutorId)
-    )
+    ).all()
+    exemplars = db.scalars(select(Ejemplar).where(Ejemplar.LibroID == libro_id).order_by(Ejemplar.EjemplarID)).all()
+    editorial = db.get(Editorial, book.EditorialID)
+    city = db.get(Ciudad, book.CiudadID)
+    category = db.get(Categoria, book.CategoriaID)
     return {
-        **serialize_book(*row),
+        **serialize_book(book, available),
+        "editorial": editorial.NombreEditorial if editorial else None,
+        "ciudad": city.NombreCiudad if city else None,
+        "categoria": category.NombreCategoria if category else None,
+        "traduccion": book.EsTraduccion,
+        "dewey": book.ClasificacionDewey,
+        "estanteria": book.NumEstanteria,
+        "ejemplares": [{"codigo": item.CodigoEjemplar, "estado": item.Estado} for item in exemplars],
         "autores": [
             " ".join((author.Nombres, author.ApellidoPaterno, author.ApellidoMaterno))
             for author in authors
