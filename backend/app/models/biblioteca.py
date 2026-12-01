@@ -10,6 +10,17 @@ class Base(DeclarativeBase):
     pass
 
 
+class ConfiguracionBiblioteca(Base):
+    __tablename__ = "ConfiguracionBiblioteca"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    nombre: Mapped[str] = mapped_column(NVARCHAR(150))
+    correo_soporte: Mapped[str | None] = mapped_column(NVARCHAR(254))
+    horario: Mapped[str | None] = mapped_column(NVARCHAR(200))
+    horas_reserva: Mapped[int] = mapped_column(Integer)
+    max_renovaciones: Mapped[int] = mapped_column(Integer)
+
+
 class AutorHemerotecaDocumento(Base):
     __tablename__ = "HemerotecaAutores"
     __table_args__ = (
@@ -211,6 +222,7 @@ class Prestamo(Base):
     FechaDevolucionPrevista: Mapped[datetime] = mapped_column(DATETIME2)
     FechaDevolucionReal: Mapped[datetime | None] = mapped_column(DATETIME2)
     FechaPrestamo: Mapped[datetime] = mapped_column(DATETIME2)
+    ObservacionesDevolucion: Mapped[str | None] = mapped_column(NVARCHAR(1000))
     PersonalID: Mapped[int] = mapped_column(Integer, ForeignKey("Personales.PersonalID", name="FK_Prestamos_Personales_PersonalID"))
     ReservaID: Mapped[int | None] = mapped_column(Integer, ForeignKey("Reservas.ReservaID", name="FK_Prestamos_Reservas_ReservaID"))
     SemestreAcademicoSemestreID: Mapped[int] = mapped_column(Integer, ForeignKey("SemestreAcademicos.SemestreID", name="FK_Prestamos_SemestreAcademicos_SemestreAcademicoSemestreID"))

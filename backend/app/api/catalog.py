@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import case, func, or_, select
 
 from app.api.auth import Db, allow
-from app.api.management import commit, require_row
+from app.api.management import commit, replace_links, require_row
 from app.models.auth import Cuenta
 from app.models.biblioteca import Autor, AutorLibro, Categoria, CategoriaLibro, Ciudad, Editorial, Ejemplar, Libro
 
@@ -142,11 +142,13 @@ def set_book_links(libro_id: int, data: BookLinks, db: Db, account: Staff):
         (data.autores, Autor, AutorLibro, AutorLibro.AutoresAutorId),
         (data.categorias, Categoria, CategoriaLibro, CategoriaLibro.CategoriasCategoriaID),
     ]:
-        rows = db.scalars(select(join).where(join.LibrosLibroID == libro_id))
-        current = {getattr(row, key_column.key): row for row in rows}
-        for key in current.keys() - keys:
-            db.delete(current[key])
-        for key in keys - current.keys():
-            require_row(db, entity, key)
-            db.add(join(**{"LibrosLibroID": libro_id, key_column.key: key}))
+        replace_links(db, keys, entity, join, join.LibrosLibroID, libro_id, key_column)
     commit(db)
+
+
+@router.get("/libros/{libro_id}/relaciones")
+def get_book_links(libro_id: int, db: Db, account: Staff):
+    require_row(db, Libro, libro_id)
+    authors = db.scalars(select(AutorLibro.AutoresAutorId).where(AutorLibro.LibrosLibroID == libro_id)).all()
+    categories = db.scalars(select(CategoriaLibro.CategoriasCategoriaID).where(CategoriaLibro.LibrosLibroID == libro_id)).all()
+    return {"autores": authors, "categorias": categories}

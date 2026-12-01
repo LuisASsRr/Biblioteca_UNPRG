@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model
-from sqlalchemy import func, select
+from sqlalchemy import false, func, or_, select
 from sqlalchemy.exc import IntegrityError
 
 from app.api.auth import CurrentAccount, Db
@@ -34,8 +34,20 @@ STAFF = {
     "hemeroteca": m.HemerotecaDocumento,
     "consultas": m.HemerotecaConsulta,
 }
-HIDDEN = {"Foto", "FotoMime", "SancionID", "HemerotecaDocumentoDocumentoID"}
+HIDDEN = {"Foto", "FotoMime", "HemerotecaDocumentoDocumentoID"}
 IMAGE_FIELDS = {"ImagenUrl"}
+STAFF_LOOKUPS = {"lectores", "semestres", "tipos-prestamo", "tipos-sancion"}
+
+
+class CardIssue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    carnet: dict
+    emision: dict
+
+
+class AuthorIds(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    autores: Annotated[set[int], Field(max_length=30)]
 
 
 def get_model(resource: str, role: str, write: bool = False):
@@ -44,7 +56,7 @@ def get_model(resource: str, role: str, write: bool = False):
     if role in {"administrador", "bibliotecario"}:
         if resource in STAFF:
             return STAFF[resource]
-        if resource == "lectores" and not write:
+        if resource in STAFF_LOOKUPS and not write:
             return ADMIN[resource]
     if resource not in ADMIN and resource not in STAFF:
         raise HTTPException(404, "Recurso no encontrado.")
@@ -52,7 +64,11 @@ def get_model(resource: str, role: str, write: bool = False):
 
 
 def editable(model):
-    return [c for c in model.__table__.columns if not c.primary_key and c.name not in HIDDEN | IMAGE_FIELDS]
+    return [c for c in model.__table__.columns if not c.primary_key and c.name not in hidden_fields(model) | IMAGE_FIELDS]
+
+
+def hidden_fields(model):
+    return HIDDEN | {"SancionID"} if model is m.Ejemplar else HIDDEN
 
 
 def schema(model):
@@ -75,7 +91,8 @@ SCHEMAS: dict[type, type[BaseModel]] = {model: schema(model) for model in (*ADMI
 
 
 def view(row):
-    return {c.name: getattr(row, c.name) for c in row.__table__.columns if c.name not in HIDDEN}
+    hidden = hidden_fields(type(row))
+    return {c.name: getattr(row, c.name) for c in row.__table__.columns if c.name not in hidden}
 
 
 def require_row(db, model, key):
@@ -121,18 +138,79 @@ def validated(db, model, payload, current=None):
     return data
 
 
+def replace_links(db, keys, entity, join, parent_column, parent, related_column):
+    rows = db.scalars(select(join).where(parent_column == parent)).all()
+    current = {getattr(row, related_column.key): row for row in rows}
+    for key in current.keys() - keys:
+        db.delete(current[key])
+    for key in keys - current.keys():
+        require_row(db, entity, key)
+        db.add(join(**{parent_column.key: parent, related_column.key: key}))
+
+
+@router.post("/carnets/emitir", status_code=201)
+def issue_card(payload: CardIssue, db: Db, account: CurrentAccount):
+    get_model("carnets", account.rol, write=True)
+    card = m.Carnet(**validated(db, m.Carnet, payload.carnet))
+    db.add(card)
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "El carnet ya existe o el lector no es válido.") from None
+    emission = m.EmisionCarnet(**validated(db, m.EmisionCarnet, {**payload.emision, "CarnetID": card.CarnetID}))
+    db.add(emission)
+    commit(db)
+    return {"carnet": view(card), "emision": view(emission)}
+
+
+@router.get("/hemeroteca/{key}/autores")
+def find_document_authors(key: int, db: Db, account: CurrentAccount):
+    get_model("hemeroteca", account.rol)
+    require_row(db, m.HemerotecaDocumento, key)
+    link = m.AutorHemerotecaDocumento
+    return {"autores": list(db.scalars(select(link.AutoresAutorId).where(link.DocumentosDocumentoID == key)))}
+
+
+@router.put("/hemeroteca/{key}/autores", status_code=204)
+def set_document_authors(key: int, payload: AuthorIds, db: Db, account: CurrentAccount):
+    get_model("hemeroteca", account.rol, write=True)
+    locked_row(db, m.HemerotecaDocumento, m.HemerotecaDocumento.DocumentoID, key)
+    link = m.AutorHemerotecaDocumento
+    replace_links(db, payload.autores, m.Autor, link, link.DocumentosDocumentoID, key, link.AutoresAutorId)
+    commit(db)
+
+
 @router.get("/{recurso}")
 def list_rows(
     recurso: str, db: Db, account: CurrentAccount,
     pagina: Annotated[int, Query(ge=1, le=9999)] = 1,
     limite: Annotated[int, Query(ge=1, le=100)] = 20,
+    q: Annotated[str, Query(max_length=100)] = "",
 ):
     model = get_model(recurso, account.rol)
     primary = next(iter(model.__table__.primary_key.columns))
-    statement = select(model).order_by(primary).offset((pagina - 1) * limite).limit(limite)
+    statement = select(model)
+    term = q.strip()
+    if term:
+        fields = [column.contains(term, autoescape=True) for column in editable(model) if column.type.python_type is str]
+        if model is m.Libro:
+            author_name = func.concat(m.Autor.Nombres, " ", m.Autor.ApellidoPaterno, " ", m.Autor.ApellidoMaterno)
+            authored = select(m.AutorLibro.LibrosLibroID).join(m.Autor, m.Autor.AutorId == m.AutorLibro.AutoresAutorId)
+            fields.append(m.Libro.LibroID.in_(authored.where(author_name.contains(term, autoescape=True))))
+        elif model is m.Ejemplar:
+            matches = select(m.Libro.LibroID).where(or_(
+                m.Libro.Titulo.contains(term, autoescape=True), m.Libro.ISBN.contains(term, autoescape=True),
+            ))
+            fields.append(m.Ejemplar.LibroID.in_(matches))
+        if term.isascii() and term.isdecimal() and len(term) <= 9:
+            fields.append(primary == int(term))
+        statement = statement.where(or_(false(), *fields))
     return {
-        "total": db.scalar(select(func.count()).select_from(model)),
-        "registros": [view(row) for row in db.scalars(statement)],
+        "total": db.scalar(select(func.count()).select_from(statement.subquery())),
+        "registros": [
+            view(row) for row in db.scalars(statement.order_by(primary).offset((pagina - 1) * limite).limit(limite))
+        ],
     }
 
 

@@ -29,6 +29,7 @@ class AlumnoImportado(Base):
 
     usuario_id: Mapped[int] = mapped_column(ForeignKey("Usuarios.UsuarioID"), primary_key=True, autoincrement=False)
     email: Mapped[str] = mapped_column(NVARCHAR(254), unique=True)
+    semestre_id: Mapped[int | None] = mapped_column(ForeignKey("SemestreAcademicos.SemestreID", name="FK_AlumnosImportados_Semestre"))
 
 
 class Credencial(Base):
