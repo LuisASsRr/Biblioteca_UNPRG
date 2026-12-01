@@ -1,0 +1,447 @@
+// Figma 16:934
+const imgIlustracionEditorialLibroAbierto = "./libro-abierto.svg";
+
+function AuthPanelInstitucional({ className }: { className?: string }) {
+  return (
+    <div className={className || "bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] w-[612px]"} data-node-id="16:908" data-name="Auth / Panel institucional">
+      <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="16:909" data-name="Identidad">
+        <div className="bg-[#e4b638] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[16px] shrink-0 size-[64px]" data-node-id="16:910" data-name="Marca">
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[20px] whitespace-nowrap" data-node-id="16:911">
+            UN
+          </p>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 w-[410px] whitespace-nowrap" data-node-id="16:912" data-name="Nombre">
+          <p className="font-['Inter:Semi_Bold'] font-semibold relative shrink-0 text-[#ddeef0] text-[12px]" data-node-id="16:913">
+            UNIVERSIDAD NACIONAL
+          </p>
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[23px] text-white" data-node-id="16:914">
+            Pedro Ruiz Gallo
+          </p>
+        </div>
+      </div>
+      <div className="h-[310px] relative shrink-0 w-[480px]" data-node-id="16:915" data-name="Ilustración editorial / libro abierto">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIlustracionEditorialLibroAbierto} />
+      </div>
+      <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-[500px]" data-node-id="16:928" data-name="Mensaje">
+        <div className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[0] not-italic relative shrink-0 text-[46px] text-white whitespace-nowrap" data-node-id="16:929">
+          <p className="leading-[normal] mb-0">El conocimiento</p>
+          <p className="leading-[normal]">abre horizontes.</p>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#ddeef0] text-[18px] whitespace-nowrap" data-node-id="16:930">
+          Una biblioteca conectada contigo.
+        </p>
+        <div className="content-stretch flex gap-[12px] items-center overflow-clip relative shrink-0" data-node-id="16:931" data-name="Detalle">
+          <div className="bg-[#e4b638] h-[4px] relative rounded-[2px] shrink-0 w-[34px]" data-node-id="16:932" data-name="Rectangle" />
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#ddeef0] text-[11px] whitespace-pre" data-node-id="16:933">{`BIBLIOTECA CENTRAL  ·  UNPRG`}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type AuthAccionPrimariaProps = {
+  className?: string;
+  etiqueta?: string;
+};
+
+function AuthAccionPrimaria({ className, etiqueta = "Continuar" }: AuthAccionPrimariaProps) {
+  return (
+    <div className={className || "bg-[#153b56] content-stretch flex h-[52px] items-center justify-center relative rounded-[12px] w-[416px]"} data-node-id="16:906" data-name="Auth / Acción primaria">
+      <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="16:907">
+        {etiqueta}
+      </p>
+    </div>
+  );
+}
+
+type AuthCampoProps = {
+  className?: string;
+  etiqueta?: string;
+  valor?: string;
+};
+
+function AuthCampo({ className, etiqueta = "Correo institucional", valor = "usuario@unprg.edu.pe" }: AuthCampoProps) {
+  return (
+    <div className={className || "content-stretch flex flex-col gap-[8px] items-start relative w-[416px]"} data-node-id="16:902" data-name="Auth / Campo">
+      <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[13px] whitespace-nowrap" data-node-id="16:903">
+        {etiqueta}
+      </p>
+      <div className="bg-[#f5f7fa] border border-[#dce4ea] border-solid content-stretch flex h-[54px] items-center overflow-clip pl-[16px] relative rounded-[12px] shrink-0 w-[416px]" data-node-id="16:904" data-name="Entrada">
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[15px] whitespace-nowrap" data-node-id="16:905">
+          {valor}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function Component01IniciarSesionV2() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="16:934" data-name="01 · Iniciar sesión / V2">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="16:935" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="16:936" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="16:937">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="16:938">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="16:939" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="16:940">
+            ACCESO INSTITUCIONAL
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[38px] whitespace-nowrap" data-node-id="16:941">
+            Bienvenido de nuevo
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[15px] whitespace-nowrap" data-node-id="16:942">
+            Accede a tus servicios bibliotecarios.
+          </p>
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" />
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="Contraseña" valor="••••••••••" />
+          <div className="content-stretch flex items-center justify-between overflow-clip relative shrink-0 w-[416px]" data-node-id="16:951" data-name="Opciones">
+            <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[13px] whitespace-nowrap" data-node-id="16:952">
+              Recordar sesión
+            </p>
+            <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[8px] relative shrink-0" data-node-id="16:953" data-name="Ir recuperar">
+              <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="16:954">
+                ¿Olvidaste tu contraseña?
+              </p>
+            </a>
+          </div>
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Iniciar sesión" />
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="16:957">
+            Prototipo: selecciona el rol en el siguiente paso.
+          </p>
+          <a className="[word-break:break-word] content-stretch cursor-pointer flex gap-[8px] items-center leading-[normal] not-italic overflow-clip relative shrink-0 text-left whitespace-nowrap" data-node-id="20:1177" data-name="Reg paso1">
+            <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180] text-[13px]" data-node-id="20:1178">
+              ¿Aún no tienes cuenta?
+            </p>
+            <p className="font-['Inter:Semi_Bold'] font-semibold relative shrink-0 text-[#153b56] text-[14px]" data-node-id="20:1179">
+              Crear cuenta
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:958">{`© UNPRG  ·  Mesa de ayuda bibliotecaria`}</p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 16:985
+export default function Component12RecuperarContrasenaV2() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="16:985" data-name="12 · Recuperar contraseña / V2">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="16:986" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="16:987" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="16:988">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="16:989">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="16:990" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:991">{`RECUPERACIÓN  /  1 DE 3`}</p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[38px] whitespace-nowrap" data-node-id="16:992">
+            Recupera tu acceso
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[15px] whitespace-nowrap" data-node-id="16:993">
+            Te enviaremos un código a tu correo.
+          </p>
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" />
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Enviar código" />
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[8px] relative shrink-0" data-node-id="16:1000" data-name="Ir login">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="16:1001">
+              Volver a iniciar sesión
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:1002">{`© UNPRG  ·  Mesa de ayuda bibliotecaria`}</p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 16:1029
+export default function Component12BVerificarCodigoV2() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="16:1029" data-name="12B · Verificar código / V2">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="16:1030" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="16:1031" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="16:1032">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="16:1033">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="16:1034" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:1035">{`RECUPERACIÓN  /  2 DE 3`}</p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[38px] whitespace-nowrap" data-node-id="16:1036">
+            Verifica tu correo
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[15px] whitespace-nowrap" data-node-id="16:1037">
+            Introduce el código de seis dígitos.
+          </p>
+          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0" data-node-id="16:1038" data-name="Código">
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="16:1039" data-name="Dígito 1">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="16:1040">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="16:1041" data-name="Dígito 2">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="16:1042">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="16:1043" data-name="Dígito 3">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="16:1044">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="16:1045" data-name="Dígito 4">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="16:1046">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="16:1047" data-name="Dígito 5">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="16:1048">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="16:1049" data-name="Dígito 6">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="16:1050">
+                –
+              </p>
+            </div>
+          </div>
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Verificar código" />
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[8px] relative shrink-0" data-node-id="16:1053" data-name="Ir recuperar">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="16:1054">
+              Reenviar código
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:1055">{`© UNPRG  ·  Mesa de ayuda bibliotecaria`}</p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 16:1082
+export default function Component13NuevaContrasenaV2() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="16:1082" data-name="13 · Nueva contraseña / V2">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="16:1083" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="16:1084" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="16:1085">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="16:1086">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="16:1087" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:1088">{`RECUPERACIÓN  /  3 DE 3`}</p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[38px] whitespace-nowrap" data-node-id="16:1089">
+            Nueva contraseña
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[15px] whitespace-nowrap" data-node-id="16:1090">
+            Crea una contraseña segura para tu cuenta.
+          </p>
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="Nueva contraseña" valor="••••••••••" />
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="Confirmar contraseña" valor="••••••••••" />
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="16:1099">
+            Usa al menos 8 caracteres.
+          </p>
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Guardar contraseña" />
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[8px] relative shrink-0" data-node-id="16:1102" data-name="Ir login">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="16:1103">
+              Cancelar
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="16:1104">{`© UNPRG  ·  Mesa de ayuda bibliotecaria`}</p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 20:983
+export default function Component01CCrearCuentaIdentidad() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="20:983" data-name="01C · Crear cuenta / Identidad">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="20:984" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="20:985" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="20:986">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="20:987">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="20:988" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="20:989">{`REGISTRO  /  1 DE 3`}</p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[34px] whitespace-nowrap" data-node-id="20:990">
+            Activa tu cuenta
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[14px] whitespace-nowrap" data-node-id="20:991">
+            Verifica tus datos académicos.
+          </p>
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="Código universitario" valor="Código de alumno" />
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="DNI" valor="Número de documento" />
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" />
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" />
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[6px] relative shrink-0" data-node-id="20:1006" data-name="Reg login">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="20:1007">
+              Ya tengo cuenta · Iniciar sesión
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="20:1008">
+          © UNPRG · Mesa de ayuda bibliotecaria
+        </p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 20:1035
+export default function Component01DCrearCuentaVerificacion() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="20:1035" data-name="01D · Crear cuenta / Verificación">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="20:1036" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="20:1037" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="20:1038">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="20:1039">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="20:1040" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="20:1041">{`REGISTRO  /  2 DE 3`}</p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[34px] whitespace-nowrap" data-node-id="20:1042">
+            Confirma tu correo
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[14px] whitespace-nowrap" data-node-id="20:1043">
+            Ingresa el código de seis dígitos.
+          </p>
+          <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0" data-node-id="20:1044" data-name="Código">
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="20:1045" data-name="Dígito 1">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="20:1046">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="20:1047" data-name="Dígito 2">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="20:1048">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="20:1049" data-name="Dígito 3">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="20:1050">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="20:1051" data-name="Dígito 4">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="20:1052">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="20:1053" data-name="Dígito 5">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="20:1054">
+                –
+              </p>
+            </div>
+            <div className="bg-white border border-[#dce4ea] border-solid content-stretch flex flex-col h-[60px] items-center justify-center overflow-clip relative rounded-[10px] shrink-0 w-[58px]" data-node-id="20:1055" data-name="Dígito 6">
+              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[24px] whitespace-nowrap" data-node-id="20:1056">
+                –
+              </p>
+            </div>
+          </div>
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Verificar" />
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[6px] relative shrink-0" data-node-id="20:1059" data-name="Reg paso1">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="20:1060">
+              Reenviar código
+            </p>
+          </a>
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[6px] relative shrink-0" data-node-id="20:1061" data-name="Reg paso1">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="20:1062">
+              Volver
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="20:1063">
+          © UNPRG · Mesa de ayuda bibliotecaria
+        </p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 20:1090
+export default function Component01ECrearCuentaContrasena() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="20:1090" data-name="01E · Crear cuenta / Contraseña">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="20:1091" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="20:1092" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="20:1093">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="20:1094">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="20:1095" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-pre" data-node-id="20:1096">{`REGISTRO  /  3 DE 3`}</p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[34px] whitespace-nowrap" data-node-id="20:1097">
+            Protege tu cuenta
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[14px] whitespace-nowrap" data-node-id="20:1098">
+            Crea tus credenciales personales.
+          </p>
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="Contraseña" valor="••••••••••" />
+          <AuthCampo className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-[416px]" etiqueta="Confirmar contraseña" valor="••••••••••" />
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="20:1107">
+            Mínimo 8 caracteres. No compartas tu contraseña.
+          </p>
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Crear cuenta" />
+          <a className="content-stretch cursor-pointer flex items-start overflow-clip py-[6px] relative shrink-0" data-node-id="20:1110" data-name="Reg paso2">
+            <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#153b56] text-[14px] text-left whitespace-nowrap" data-node-id="20:1111">
+              Volver
+            </p>
+          </a>
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="20:1112">
+          © UNPRG · Mesa de ayuda bibliotecaria
+        </p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
+
+// Figma 20:1139
+export default function Component01FCuentaCreada() {
+  return (
+    <div className="bg-[#f5f7fa] content-stretch flex gap-[18px] items-center p-[70px] relative size-full" data-node-id="20:1139" data-name="01F · Cuenta creada">
+      <div className="content-stretch flex flex-col h-[760px] items-center justify-between overflow-clip pb-[36px] pt-[40px] px-[76px] relative shrink-0 w-[650px]" data-node-id="20:1140" data-name="Formulario">
+        <div className="[word-break:break-word] content-stretch flex gap-[4px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 text-[16px] whitespace-nowrap" data-node-id="20:1141" data-name="Marca textual">
+          <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#153b56]" data-node-id="20:1142">
+            BIBLIOTECA
+          </p>
+          <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#5e7180]" data-node-id="20:1143">{` / UNPRG`}</p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[14px] items-start overflow-clip relative shrink-0 w-[416px]" data-node-id="20:1144" data-name="Contenido de acceso">
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="20:1145">
+            REGISTRO COMPLETADO
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#142c40] text-[34px] whitespace-nowrap" data-node-id="20:1146">
+            ¡Cuenta activada!
+          </p>
+          <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[14px] whitespace-nowrap" data-node-id="20:1147">
+            Ya puedes ingresar a la Biblioteca Central.
+          </p>
+          <AuthAccionPrimaria className="bg-[#153b56] content-stretch cursor-pointer flex h-[52px] items-center justify-center relative rounded-[12px] shrink-0 w-[416px]" etiqueta="Iniciar sesión" />
+        </div>
+        <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#5e7180] text-[12px] whitespace-nowrap" data-node-id="20:1150">
+          © UNPRG · Mesa de ayuda bibliotecaria
+        </p>
+      </div>
+      <AuthPanelInstitucional className="bg-[#153b56] content-stretch flex flex-col h-[760px] items-start justify-between pb-[48px] pt-[58px] px-[54px] relative rounded-[26px] shrink-0 w-[612px]" />
+    </div>
+  );
+}
