@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import panel from '../../assets/figma/panel-institucional.svg';
-import { auth } from '../../services/auth';
+import { auth, homeFor } from '../../services/auth';
 import './auth.css';
 
 function AccessLayout({ children }: { children: ReactNode }) {
@@ -83,7 +83,7 @@ export function LoginScreen() {
         const account = await auth.login(value(data, 'email').trim(), value(data, 'password'), data.has('recordar'));
         client.clear();
         client.setQueryData(['sesion'], account);
-        navigate('/catalogo', { replace: true });
+        navigate(homeFor(account.rol), { replace: true });
       }}>
         {emailField}
         <Field label="Contraseña" name="password" type="password" placeholder="••••••••••" autoComplete="current-password" maxLength={128} />

@@ -1,6 +1,9 @@
 import { request } from './api';
 
 export type Rol = 'administrador' | 'bibliotecario' | 'alumno';
+export function homeFor(role: Rol) {
+  return role === 'alumno' ? '/inicio' : '/resumen';
+}
 export type Cuenta = {
   id: number;
   email: string;
