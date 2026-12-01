@@ -47,8 +47,10 @@ def test_validacion_de_portadas():
 @pytest.mark.skipif(os.getenv("BIBLIOTECA_TEST_SQL") != "1", reason="Requiere SQL Server local")
 def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
     import app.api.auth as auth
+    import app.api.images as images
 
     monkeypatch.setattr(auth, "ROOT", tmp_path)
+    monkeypatch.setattr(images, "COVERS", tmp_path / "portadas")
     suffix = uuid4().hex[:12]
     email = f"alumno-{suffix}@example.com"
     password = "Ejemplo de prueba 997!"
@@ -102,6 +104,16 @@ def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
             reader = post(student, "auth/login", {"email": email, "password": password}, 200)["usuario_id"]
             assert student.get("/api/gestion/personal").status_code == 403
             assert student.get("/api/administracion/cuentas").status_code == 403
+            profile = student.patch("/api/perfil", json={"Celular": " 999 000 000 "})
+            assert profile.status_code == 200, profile.text
+            assert profile.json()["Celular"] == "999 000 000"
+            photo = BytesIO()
+            Image.new("RGB", (8, 8)).save(photo, "PNG")
+            image_data = {"content": photo.getvalue(), "headers": {"Content-Type": "image/png"}}
+            photo_path = f"/api/imagenes/fotos/lectores/{reader}"
+            assert student.put(photo_path, **image_data).status_code == 204
+            assert student.get(photo_path).headers["content-type"] == "image/jpeg"
+            assert TestClient(app).get(photo_path).status_code == 401
 
             category = create("categorias", {"NombreCategoria": "Prueba"})["CategoriaID"]
             city = create("ciudades", {"NombreCiudad": "Prueba"})["CiudadID"]
@@ -111,6 +123,9 @@ def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
                 "NumPaginas": 40, "ClasificacionDewey": "001", "NumEstanteria": 1,
                 "CategoriaID": category, "CiudadID": city, "EditorialID": publisher, "EsTraduccion": False,
             })["LibroID"]
+            cover = client.put(f"/api/imagenes/portadas/{book}", **image_data)
+            assert cover.status_code == 200, cover.text
+            assert student.get(cover.json()["portada"]).headers["content-type"] == "image/jpeg"
             item = create("ejemplares", {
                 "LibroID": book, "CodigoEjemplar": suffix, "Estado": "Disponible", "TipoAdquisicion": "Compra",
             })["EjemplarID"]
@@ -134,6 +149,15 @@ def test_operacion_biblioteca(monkeypatch, tmp_path: Path):
             post(client, f"circulacion/prestamos/{loan}/renovar", None, 200)
             post(client, f"circulacion/prestamos/{loan}/devolver", None, 200)
             assert student.get(f"/api/catalogo/libros/{book}").json()["disponibles"] == 1
+            direct_loan = post(client, "circulacion/prestamos", {**data, "reserva_id": None}, 201)
+            post(client, f"circulacion/prestamos/{direct_loan['PrestamoID']}/devolver", None, 200)
+            today = now().date().isoformat()
+            report_path = f"/api/administracion/reportes/prestamos.csv?desde={today}&hasta={today}"
+            assert student.get(report_path).status_code == 403
+            report = client.get(report_path)
+            assert report.status_code == 200, report.text
+            assert report.headers["content-type"].startswith("text/csv")
+            assert f"{loan},{reader},{item}," in report.text
 
             post(student, "auth/recuperar", {"email": email}, 202)
             token = mail_token()

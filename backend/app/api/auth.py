@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from pwdlib import PasswordHash
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, true
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -109,8 +109,8 @@ def authenticated(db: Db, biblioteca_sesion: CookieToken = None) -> Cuenta:
                 Credencial.digest == digest(biblioteca_sesion),
                 Credencial.proposito == "sesion",
                 Credencial.vence > now(),
-                Cuenta.activa.is_(True),
-                Cuenta.verificada.is_(True),
+                Cuenta.activa == true(),
+                Cuenta.verificada == true(),
             )
         )
         if account:
@@ -204,7 +204,7 @@ def logout(db: Db, response: Response, biblioteca_sesion: CookieToken = None):
 def recover(data: EmailInput, db: Db):
     verify_mail_mode()
     account = db.scalar(select(Cuenta).where(
-        Cuenta.email == data.email.casefold(), Cuenta.verificada.is_(True), Cuenta.activa.is_(True),
+        Cuenta.email == data.email.casefold(), Cuenta.verificada == true(), Cuenta.activa == true(),
     ))
     if account:
         token = issue(db, account.id, "restablecer", timedelta(minutes=30))
