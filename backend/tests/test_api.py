@@ -31,6 +31,20 @@ def test_api_health_and_protection():
     }).status_code == 422
 
 
+@pytest.mark.parametrize(("method", "path", "payload"), [
+    ("GET", "/api/administracion/cuentas", None),
+    ("POST", "/api/administracion/cuentas", {
+        "email": "personal@example.com", "password": "Clave ficticia 123!",
+        "rol": "administrador", "personal_id": 1,
+    }),
+    ("PATCH", "/api/administracion/cuentas/1", {"activa": False}),
+    ("GET", "/api/administracion/configuracion", None),
+])
+def test_administracion_requiere_sesion(method, path, payload):
+    response = TestClient(app).request(method, path, json=payload)
+    assert response.status_code == 401
+
+
 def test_validacion_de_portadas():
     from app.api.images import normalize
 

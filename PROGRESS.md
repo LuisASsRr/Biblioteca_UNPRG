@@ -1,5 +1,11 @@
 # Progreso
 
+- Documentados los pasos desde un clon nuevo, los requisitos de SQL Server y el alta de la primera cuenta local.
+
+- Verificada la suite local de seguridad con SQL Server (7 casos). Las auditorías de npm y uv no reportaron vulnerabilidades conocidas. El manual de instalación, uso y mantenimiento está en `MANUAL.md`.
+
+- Iniciada la revisión de seguridad. Se añadieron comprobaciones de acceso sin sesión a rutas administrativas y se documentaron controles y pendientes en `SEGURIDAD.md`.
+
 Base local en desarrollo con versión de paquete 0.1.0. Inicio del alumno y paneles de administración y personal conectados a la API.
 
 - SQL Server de desarrollo actualizado a la migración 0003. Se añadieron configuración institucional, asociación del padrón con un semestre y observaciones de devolución.
