@@ -24,7 +24,6 @@ const menus: Record<Rol, { title: string; links: NavEntry[] }[]> = {
       ['/inicio', 'Inicio', home], ['/catalogo', 'Explorar catálogo', search], ['/mis-prestamos', 'Mis préstamos', book],
       ['/mis-reservas', 'Mis reservas', clock], ['/mis-sanciones', 'Mis sanciones', card],
     ] },
-    { title: 'CUENTA', links: [['/mi-perfil', 'Mi perfil', users]] },
   ],
   administrador: [
     { title: 'GENERAL', links: [
@@ -88,6 +87,7 @@ export function SessionShell() {
             {group.links.map(([to, label, icon]) => <NavLink key={to} to={to}><img src={icon} width={20} height={20} alt="" />{label}</NavLink>)}
           </div>)}
           <p>SESIÓN INSTITUCIONAL</p>
+          <NavLink to="/mi-perfil"><img src={users} width={20} height={20} alt="" />Mi perfil</NavLink>
           <button type="button" onClick={() => logout.mutate()} disabled={logout.isPending}>
             <img src={exit} width={20} height={20} alt="" />Cerrar sesión
           </button>
@@ -108,7 +108,7 @@ export function SessionShell() {
               <input type="search" name="buscar" placeholder="Buscar libros" aria-label="Buscar libros" maxLength={100} />
             </form>}
             <AccountAlerts role={account.rol} />
-            <span className="catalog-avatar" title={account.email}>{account.email.charAt(0).toUpperCase()}</span>
+            <NavLink to="/mi-perfil" className="catalog-avatar" title={account.email} aria-label="Mi perfil">{account.email.charAt(0).toUpperCase()}</NavLink>
           </div>
         </header>
         <Outlet context={account} />

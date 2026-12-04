@@ -19,6 +19,8 @@ export const auth = {
   sesion: () => request<Cuenta>('/auth/sesion'),
   login: (email: string, password: string, recordar: boolean) => post<Cuenta>('/login', { email, password, recordar }),
   logout: () => post<void>('/logout'),
+  cambiarContrasena: (password_actual: string, password_nueva: string) =>
+    post<void>('/cambiar-contrasena', { password_actual, password_nueva }),
   activar: (email: string, codigo: string, dni: string) => post<{ mensaje: string }>('/activar', { email, codigo, dni }),
   verificar: (token: string, password: string) => post<void>('/verificar', { token, password }),
   recuperar: (email: string) => post<{ mensaje: string }>('/recuperar', { email }),

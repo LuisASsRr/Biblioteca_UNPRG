@@ -50,6 +50,12 @@ class Reset(TokenInput):
     password: Password
 
 
+class PasswordChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    password_actual: Annotated[str, Field(min_length=1, max_length=128)]
+    password_nueva: Password
+
+
 class AccountView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
@@ -202,6 +208,21 @@ def logout(db: Db, response: Response, biblioteca_sesion: CookieToken = None):
             Credencial.digest == digest(biblioteca_sesion), Credencial.proposito == "sesion",
         ))
         db.commit()
+    response.delete_cookie("biblioteca_sesion", httponly=True, secure=settings().secure_cookies, samesite="strict")
+
+
+@router.post("/cambiar-contrasena", status_code=204)
+def change_password(data: PasswordChange, db: Db, response: Response, account: CurrentAccount):
+    locked = db.scalar(account_lock().where(Cuenta.id == account.id).execution_options(populate_existing=True))
+    if locked is None or not locked.activa or not locked.verificada:
+        raise HTTPException(401, "Inicia sesión para continuar.")
+    if not PASSWORD_HASH.verify(data.password_actual, locked.password_hash):
+        raise HTTPException(403, "La contraseña actual es incorrecta.")
+    if data.password_actual == data.password_nueva:
+        raise HTTPException(422, "Elige una contraseña distinta de la actual.")
+    locked.password_hash = PASSWORD_HASH.hash(data.password_nueva)
+    db.execute(delete(Credencial).where(Credencial.cuenta_id == locked.id))
+    db.commit()
     response.delete_cookie("biblioteca_sesion", httponly=True, secure=settings().secure_cookies, samesite="strict")
 
 

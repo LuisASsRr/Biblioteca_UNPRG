@@ -116,7 +116,7 @@ export function SanctionsScreen() {
   </>;
 }
 
-export function ProfileScreen() {
+export function ReaderProfile() {
   const client = useQueryClient();
   const data = useQuery({ queryKey: ['perfil'], queryFn: () => request<Profile>('/perfil'), retry: false });
   const update = useMutation({
@@ -130,7 +130,6 @@ export function ProfileScreen() {
   });
   const profile = data.data;
   return <>
-    <PageTitle title="Mi perfil" description="Gestiona tu identidad institucional y datos de contacto." />
     {data.isPending && <p role="status">Cargando perfil…</p>}
     {data.error && <p role="alert">{data.error.message}</p>}
     {profile && <div className="reader-profile">

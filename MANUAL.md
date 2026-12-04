@@ -60,6 +60,10 @@ El personal bibliotecario puede consultar lectores, semestres, tipos de préstam
 
 **Comprobación del padrón.** Descarga la plantilla desde **Importar padrón**. Los campos obligatorios son `email`, `Nombres`, `ApellidoPaterno`, `ApellidoMaterno`, `DNI` y `CodigoUniversitario`. `Celular` y `Direccion` son opcionales. Selecciona el tipo de lector y el semestre. Revisa la vista previa, importa y verifica que la cantidad registrada coincida con la esperada. Si aparecen duplicados, revisa el archivo y los registros existentes antes de repetir la carga. Si el alumno no recibe el enlace local, comprueba la coincidencia entre su correo, código y DNI y revisa el buzón local.
 
+### Cambio de contraseña sin correo
+
+Con una sesión abierta, abre **Mi perfil** desde el menú lateral o el avatar. En la sección **Cambiar contraseña**, ingresa tu contraseña actual y confirma una nueva de al menos 12 caracteres. Al guardar, el portal revoca las sesiones y los enlaces pendientes de esa cuenta. Vuelve a entrar con la nueva contraseña. Este flujo está disponible para todos los roles.
+
 ### Catálogo, circulación y reportes
 
 - Configura categorías, editoriales y ciudades. Registra el título, vincula autores y añade ejemplares con códigos propios. La disponibilidad se calcula a partir de los ejemplares.

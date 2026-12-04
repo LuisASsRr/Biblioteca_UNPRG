@@ -1,5 +1,9 @@
 # Progreso
 
+- Abierto Mi perfil para los tres roles desde el menú y el avatar. El formulario de contraseña se encuentra dentro del perfil.
+
+- Añadido el cambio de contraseña desde una sesión iniciada, con verificación de la clave actual y revocación de sesiones.
+
 - Documentados los pasos desde un clon nuevo, los requisitos de SQL Server y el alta de la primera cuenta local.
 
 - Verificada la suite local de seguridad con SQL Server (7 casos). Las auditorías de npm y uv no reportaron vulnerabilidades conocidas. El manual de instalación, uso y mantenimiento está en `MANUAL.md`.

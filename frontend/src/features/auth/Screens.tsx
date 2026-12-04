@@ -173,3 +173,25 @@ export function ActivatedScreen() {
     </AccessLayout>
   );
 }
+
+export function ChangePasswordScreen() {
+  const client = useQueryClient();
+  const navigate = useNavigate();
+  return (
+    <section className="catalog-card">
+      <h2>Cambiar contraseña</h2>
+      <p>Al guardar, tendrás que iniciar sesión con tu nueva contraseña.</p>
+      <Form label="Guardar contraseña" submit={async (data) => {
+        const password = value(data, 'nueva');
+        if (password !== value(data, 'confirmacion')) throw new Error('Las contraseñas deben coincidir.');
+        await auth.cambiarContrasena(value(data, 'actual'), password);
+        client.clear();
+        navigate('/?restablecida=1', { replace: true });
+      }}>
+        <Field label="Contraseña actual" name="actual" type="password" autoComplete="current-password" maxLength={128} />
+        <Field label="Nueva contraseña" name="nueva" type="password" autoComplete="new-password" minLength={12} maxLength={128} />
+        <Field label="Confirmar nueva contraseña" name="confirmacion" type="password" autoComplete="new-password" minLength={12} maxLength={128} />
+      </Form>
+    </section>
+  );
+}

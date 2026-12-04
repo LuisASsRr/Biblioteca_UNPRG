@@ -3,9 +3,10 @@ import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { ActivatedScreen, LoginScreen, MailRequestScreen, PasswordScreen } from './features/auth/Screens';
+import { AccountProfile } from './features/catalog/AccountProfile';
 import { BookScreen, CatalogScreen } from './features/catalog/Catalog';
 import { ReaderHome } from './features/catalog/Home';
-import { LoansScreen, ProfileScreen, ReaderOnly, ReservationsScreen, SanctionsScreen } from './features/catalog/Reader';
+import { LoansScreen, ReaderOnly, ReservationsScreen, SanctionsScreen } from './features/catalog/Reader';
 import { RoleGate, SessionShell } from './features/catalog/Shell';
 import { AccountEntry, AccountsPage, AcademicPage, ReportsPage, SettingsPage } from './features/operations/Admin';
 import { WorkEntry, WorkPage } from './features/operations/Circulation';
@@ -33,13 +34,14 @@ createRoot(root).render(
         <Route path="recuperar-contrasena" element={<MailRequestScreen key="recuperacion" />} />
         <Route path="restablecer-contrasena" element={<PasswordScreen key="recuperacion" />} />
         <Route element={<SessionShell />}>
+          <Route path="mi-cuenta/contrasena" element={<Navigate to="/mi-perfil" replace />} />
           <Route path="inicio" element={<ReaderOnly Screen={ReaderHome} />} />
           <Route path="catalogo" element={<CatalogScreen />} />
           <Route path="catalogo/:id" element={<BookScreen />} />
           <Route path="mis-prestamos" element={<ReaderOnly Screen={LoansScreen} />} />
           <Route path="mis-reservas" element={<ReaderOnly Screen={ReservationsScreen} />} />
           <Route path="mis-sanciones" element={<ReaderOnly Screen={SanctionsScreen} />} />
-          <Route path="mi-perfil" element={<ReaderOnly Screen={ProfileScreen} />} />
+          <Route path="mi-perfil" element={<AccountProfile />} />
           <Route path="resumen" element={<RoleGate roles={staff}><Suspense fallback={<p role="status">Cargando resumen…</p>}><OperationsDashboard /></Suspense></RoleGate>} />
           <Route path="gestion/:resource" element={<RoleGate roles={staff}><ResourcePage /></RoleGate>} />
           <Route path="gestion/emitir-carnet" element={<RoleGate roles={staff}><CardIssuePage /></RoleGate>} />
